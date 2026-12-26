@@ -17,8 +17,7 @@ kotlin {
     jvmToolchain(8)
     compilerOptions {
         freeCompilerArgs.addAll(
-            "-opt-in=kotlin.RequiresOptIn",
-            "-Xmulti-dollar-interpolation"
+            "-opt-in=kotlin.RequiresOptIn"
         )
         jvmTarget.set(JvmTarget.JVM_1_8)
     }

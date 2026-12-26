@@ -9,10 +9,10 @@ group = property("GROUP").toString()
 version = property("VERSION_NAME").toString()
 
 dependencies {
-    api("dev.zacsweers.kctfork:core:0.13.0")
-    api("dev.zacsweers.kctfork:ksp:0.13.0")
+    api("dev.zacsweers.kctfork:core:0.16.0")
+    api("dev.zacsweers.kctfork:ksp:0.16.0")
 
-    api("com.google.devtools.ksp:symbol-processing-api:2.3.9")
+    api("com.google.devtools.ksp:symbol-processing-api:2.3.14")
     
     api(project(":kotlin-source-printer"))
 
@@ -22,12 +22,11 @@ dependencies {
 }
 
 kotlin {
-    jvmToolchain(8)
+    jvmToolchain(17)
     compilerOptions {
         freeCompilerArgs.addAll(
-            "-opt-in=kotlin.RequiresOptIn",
-            "-Xmulti-dollar-interpolation"
+            "-opt-in=kotlin.RequiresOptIn"
         )
-        jvmTarget.set(JvmTarget.JVM_1_8)
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
