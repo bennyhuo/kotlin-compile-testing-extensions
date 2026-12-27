@@ -112,7 +112,7 @@ open class TextBasedModuleInfoLoader(private val text: String) : ModuleInfoLoade
                     }
 
                     line.startsWith(KSP_ARGS_PREFIX) -> {
-                        moduleInfo.kspArgs += line.removePrefix(KSP_PREFIX).split(",").map {
+                        moduleInfo.kspArgs += line.removePrefix(KSP_ARGS_PREFIX).split(",").map {
                             it.trim().split("=")
                         }.associate { it[0] to it[1] }
                     }

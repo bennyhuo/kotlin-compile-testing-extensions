@@ -9,9 +9,8 @@ import com.google.devtools.ksp.processing.SymbolProcessorProvider
 import com.tschuchort.compiletesting.JvmCompilationResult
 import com.tschuchort.compiletesting.KotlinCompilation
 import com.tschuchort.compiletesting.SourceFile
-import com.tschuchort.compiletesting.kspProcessorOptions
+import com.tschuchort.compiletesting.configureKsp
 import com.tschuchort.compiletesting.kspSourcesDir
-import com.tschuchort.compiletesting.symbolProcessorProviders
 import java.io.File
 import java.net.URLClassLoader
 import javax.annotation.processing.Processor
@@ -55,8 +54,11 @@ class KotlinModule(
 
     private val kspCompilation = if (symbolProcessorProviders.isNotEmpty()) {
         newCompilation {
-            this.symbolProcessorProviders = symbolProcessorProviders.distinctBy { it.javaClass }.toMutableList()
-            this.kspProcessorOptions.putAll(kspArgs)
+            // kctfork 0.16+ requires configureKsp (KSP2) before accessing KSP tool options.
+            configureKsp {
+                this.symbolProcessorProviders += symbolProcessorProviders.distinctBy { it.javaClass }
+                this.processorOptions.putAll(kspArgs)
+            }
         }
     } else {
         null
